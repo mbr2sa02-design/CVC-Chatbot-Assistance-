@@ -141,7 +141,8 @@ form.in{padding:8px 14px calc(12px + env(safe-area-inset-bottom));margin:0}
 #offbar{background:#7a4b00}#updbar{background:var(--brand)}#updbar button{border:0;border-radius:999px;padding:8px 16px;min-height:36px;font:inherit;font-weight:600;background:#fff;color:#8a3a00;cursor:pointer}
 @media (max-width:400px){.top{gap:6px;padding-left:10px;padding-right:10px}.ib{width:36px;height:36px}.ttl{min-width:0;overflow:hidden}}
 .fnote{margin-top:6px;font-size:.78rem;line-height:1.5;color:var(--mute)}
-#set,#guide,#usage,#tpl{position:fixed;inset:0;z-index:30;background:var(--bg);display:none;flex-direction:column;overflow-y:auto;padding-top:env(safe-area-inset-top)}#set.on,#guide.on,#usage.on,#tpl.on{display:flex}
+#set,#guide,#usage,#tpl,#rcd{position:fixed;inset:0;z-index:30;background:var(--bg);display:none;flex-direction:column;overflow-y:auto;padding-top:env(safe-area-inset-top)}#set.on,#guide.on,#usage.on,#tpl.on,#rcd.on{display:flex}
+#rcd input,#rcd select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);color:var(--ink);font:inherit;margin:4px 0 10px}#rcd .ck{display:flex;gap:8px;align-items:center;min-height:36px}#rcd .ck input{width:20px;min-height:20px;margin:0}
 .tp b{display:block;margin-bottom:6px}.tp .seg{margin-top:4px}
 .ug{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.uc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}.uc b{display:block;font-size:1.5rem}.uc small{color:var(--mute)}.ubars{display:flex;align-items:flex-end;gap:3px;height:90px}.ubars i{flex:1;background:var(--brand);border-radius:3px 3px 0 0;min-height:2px}.ut{width:100%;border-collapse:collapse;font-size:.9rem}.ut td{padding:5px 4px;border-bottom:1px solid var(--line)}.ut td:last-child{text-align:right}.ufb{border-top:1px solid var(--line);padding:8px 0;font-size:.88rem;word-break:break-word}
 .sh{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0}.sh b{flex:1;font-size:1.06rem}
@@ -185,13 +186,31 @@ form.in{padding:8px 14px calc(12px + env(safe-area-inset-bottom));margin:0}
     <div class="sr"><button class="sbtn" id="s_guide" type="button" style="width:100%">📖 ការណែនាំរហ័ស / Quick guide</button></div>
     <div class="sr"><h3>🔒 ឯកជនភាព / Privacy</h3><p>ព័ត៌មានកុមារប្រើសម្រាប់ការងាររបស់អ្នកប៉ុណ្ណោះ។ កម្មវិធីចាកចេញដោយស្វ័យប្រវត្តិបន្ទាប់ពី ១០ នាទីមិនប្រើ។ ផែនការក្នុងប្រតិទិនត្រូវរក្សាទុកដើម្បីជូនដំណឹង — សូមកុំសរសេរឈ្មោះកុមារក្នុងផែនការ។</p><p>Child information is for your own work only. The app signs you out after 10 minutes of no use. Calendar plans are stored to send reminders, so do not put children's names in plans.</p><p>ការសន្ទនាទូទៅ (បកប្រែ សង្ខេប…) ត្រូវរក្សាទុកលើទូរស័ព្ទនេះរហូតដល់អ្នកចាកចេញ។ ព័ត៌មានកុមារមិនត្រូវបានរក្សាទុកទេ។<br>General helper chats stay on this phone until you sign out. Child information is never kept.</p><button class="sbtn" id="s_clr" type="button" style="width:100%;margin-top:6px">🗑 លុបការសន្ទនាដែលបានរក្សាទុក / Clear saved chat</button></div>
     <div class="sr"><button class="sbtn" id="s_tpl" type="button" style="width:100%">✉️ គំរូលិខិត / Letter templates</button></div>
-    <div class="sr" id="s_adm" style="display:none"><button class="sbtn" id="s_usage" type="button" style="width:100%">📊 ស្ថិតិប្រើប្រាស់ / Usage (admin)</button></div>
+    <div class="sr" id="s_adm" style="display:none"><button class="sbtn" id="s_usage" type="button" style="width:100%">📊 ស្ថិតិប្រើប្រាស់ / Usage (admin)</button><button class="sbtn" id="s_rcd" type="button" style="width:100%;margin-top:8px">📅 កំណត់ថ្ងៃតាមដាន / Set CVC date (admin)</button></div>
     <div class="sr"><p id="s_who"></p><p id="s_ver"></p><button class="sbtn red" id="s_out" type="button" style="width:100%;margin-top:8px">ចាកចេញ / Sign out</button></div>
   </div>
 </div>
 <div id="tpl" role="dialog" aria-modal="true" aria-label="Letter templates">
   <div class="sh"><b>✉️ គំរូលិខិត / Letter templates</b><button id="tplx" type="button" aria-label="Close">✕</button></div>
   <div class="sc"><div class="sr"><p>ជ្រើសភាសា ហើយអត្ថបទនឹងចូលក្នុងប្រអប់សារ ដើម្បីកែ និងចម្លង។ ជំនួសអក្សរក្នុង [ ] ។ សូមកុំវាយឈ្មោះកុមារពិតក្នុងកម្មវិធីនេះ ដាក់ក្នុងឯកសារចុងក្រោយវិញ។<br>Pick a language: the text goes into the message box so you can edit and copy it. Replace the parts in [ ]. Please add real child names only in your final document, not in this app.</p></div><div id="tpl_list"></div></div>
+</div>
+<div id="rcd" role="dialog" aria-modal="true" aria-label="Set CVC date">
+  <div class="sh"><b>📅 ថ្ងៃតាមដាន CVC / CVC date</b><button id="rcx" type="button" aria-label="Close">✕</button></div>
+  <div class="sc">
+    <div class="sr">
+      <label>ថ្ងៃ / Date<input id="rc_d" type="date"></label>
+      <label>ចំណងជើង / Title<input id="rc_t" maxlength="100" value="ថ្ងៃតាមដាន RC"></label>
+      <label>សារ / Message<input id="rc_m" maxlength="200" placeholder="សូមត្រៀមចុះតាមដាន RC"></label>
+      <label>ផ្ញើទៅ / Send to (ALL, CVC name or village)<input id="rc_s" maxlength="80" value="ALL"></label>
+      <p>ជូនដំណឹង / Alert:</p>
+      <label class="ck"><input type="checkbox" class="rcn" value="7" checked> ៧ ថ្ងៃមុន / 7 days before</label>
+      <label class="ck"><input type="checkbox" class="rcn" value="1" checked> ១ ថ្ងៃមុន / 1 day before</label>
+      <label class="ck"><input type="checkbox" class="rcn" value="0" checked> នៅថ្ងៃនោះ / On the day</label>
+      <button class="sbtn sel" id="rc_save" type="button" style="width:100%;margin-top:8px">រក្សាទុក / Save</button>
+      <p id="rc_msg" role="status"></p>
+    </div>
+    <div id="rc_list"></div>
+  </div>
 </div>
 <div id="usage" role="dialog" aria-modal="true" aria-label="Usage">
   <div class="sh"><b>📊 ស្ថិតិប្រើប្រាស់ / Usage</b><button id="usx" type="button" aria-label="Close">✕</button></div>
@@ -365,7 +384,7 @@ function signedIn(name) {
 }
 function signOut(msg) {
   wipeChats(); stopRec(true); stopSpeak(); setBusy(false);
-  try { $('set').classList.remove('on'); $('guide').classList.remove('on'); $('cal').classList.remove('on'); $('usage').classList.remove('on'); $('tpl').classList.remove('on'); } catch (e) {}
+  try { $('set').classList.remove('on'); $('guide').classList.remove('on'); $('cal').classList.remove('on'); $('usage').classList.remove('on'); $('tpl').classList.remove('on'); $('rcd').classList.remove('on'); } catch (e) {}
   if (token) call({ action: 'logout' }).catch(() => {});
   token = null; try { sessionStorage.removeItem('cvc_t'); sessionStorage.removeItem('cvc_u'); sessionStorage.removeItem('cvc_r'); sessionStorage.removeItem('cvc_d'); } catch (e) {} attached = null; dashOn = false; try { refreshAttUi(); } catch (e) {}
   Object.keys(KID).forEach(k => delete KID[k]);   // child details cached for the pills must not outlive the session
@@ -1006,7 +1025,7 @@ $('vol').onclick = () => {
 if (token) signedIn('');
 
 /* ---------------- version, offline notice, update bar ---------------- */
-const APP_VERSION = 'v7.8 · 2026-10-14';
+const APP_VERSION = 'v7.9 · 2026-12-25';
 $('ver').textContent = 'CVC Assistant ' + APP_VERSION; console.info('CVC Assistant', APP_VERSION);
 const netBar = () => { $('offbar').style.display = navigator.onLine ? 'none' : 'flex'; };
 addEventListener('online', netBar); addEventListener('offline', netBar); netBar();
@@ -1140,9 +1159,45 @@ const TPLS = [
 })();
 $('s_usage').onclick = () => { $('set').classList.remove('on'); $('usage').classList.add('on'); loadUsage(); };
 $('usx').onclick = () => $('usage').classList.remove('on');
+// ---- Admin: set CVC monitoring dates (the server also checks the admin role) ----
+async function loadRcDates() {
+  const box = $('rc_list'); box.textContent = '…';
+  try {
+    const d = await call({ action: 'rclist' });
+    if (d.error === 'SESSION') { signOut(d.message); return; }
+    if (!d.ok) throw new Error(d.error || 'failed');
+    box.textContent = '';
+    if (!d.items.length) box.appendChild(uel('div', 'sr', 'មិនទាន់មានថ្ងៃ / No dates yet'));
+    d.items.forEach(x => {
+      const r = uel('div', 'sr'); r.appendChild(uel('b', '', x.date + ' · ' + x.title));
+      r.appendChild(uel('p', '', x.scope + ' · alert days: ' + x.days));
+      const b = uel('button', 'sbtn red', 'បិទ / Cancel'); b.type = 'button';
+      b.onclick = async () => {
+        if (!confirm('Cancel this date?\n' + x.date + ' · ' + x.title)) return;
+        try { const o = await call({ action: 'rcoff', date: x.date, title: x.title, scope: x.scope }); if (!o.ok) throw new Error('failed'); loadRcDates(); renderToday(); }
+        catch (e) { $('rc_msg').textContent = 'មិនអាចបិទបាន / Could not cancel. Try again.'; }
+      };
+      r.appendChild(b); box.appendChild(r);
+    });
+  } catch (e) { box.textContent = 'មិនអាចទាញយកបាន / Could not load. Check that the new Code.gs is deployed.'; }
+}
+$('s_rcd').onclick = () => { $('set').classList.remove('on'); $('rcd').classList.add('on'); $('rc_msg').textContent = ''; $('rc_d').min = isoD(new Date()); loadRcDates(); };
+$('rcx').onclick = () => $('rcd').classList.remove('on');
+$('rc_save').onclick = async () => {
+  const days = Array.from(document.querySelectorAll('.rcn:checked')).map(c => +c.value), date = $('rc_d').value, m = $('rc_msg');
+  if (!date || !days.length) { m.textContent = 'សូមជ្រើសថ្ងៃ និងការជូនដំណឹង / Choose a date and at least one alert.'; return; }
+  $('rc_save').disabled = true; m.textContent = '…';
+  try {
+    const d = await call({ action: 'rcsave', date, days, title: $('rc_t').value, msg: $('rc_m').value, scope: $('rc_s').value });
+    if (d.error === 'SESSION') { signOut(d.message); return; }
+    if (!d.ok) throw new Error(d.message || d.error || 'failed');
+    m.textContent = '✔ បានរក្សាទុក / Saved'; $('rc_d').value = ''; loadRcDates(); renderToday();
+  } catch (e) { m.textContent = 'មិនអាចរក្សាទុកបាន / Not saved. ' + (e.message || ''); }
+  finally { $('rc_save').disabled = false; }
+};
 document.querySelectorAll('#usd button').forEach(b => b.onclick = () => { usDays = +b.dataset.d; loadUsage(); });
 
-addEventListener('keydown', e => { if (e.key === 'Escape') { $('set').classList.remove('on'); $('guide').classList.remove('on'); $('usage').classList.remove('on'); $('tpl').classList.remove('on'); } });
+addEventListener('keydown', e => { if (e.key === 'Escape') { $('set').classList.remove('on'); $('guide').classList.remove('on'); $('usage').classList.remove('on'); $('tpl').classList.remove('on'); $('rcd').classList.remove('on'); } });
 
 /* ---------------- share (phone share sheet: Telegram, WhatsApp, Messenger…) — general answers only, never child records ---------------- */
 function addShare(el) {
